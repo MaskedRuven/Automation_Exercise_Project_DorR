@@ -32,11 +32,27 @@ class TestAutomationTask:
         - Home element should be displayed on the page
         - Home element's style attribute should contain 'orange' color
         """
-        driver.get(self.base_url)
-        home_element = WebDriverWait(driver, 10).until(
-            EC.visibility_of_element_located((By.XPATH, "//a[contains(text(), 'Home')]"))
+        driver.get(self.base_url+"login")
+        email_input_element = WebDriverWait(driver, 10).until(
+            EC.visibility_of_element_located((By.NAME, "email"))
         )
-        assert home_element.is_displayed()
-        style_attribute = home_element.get_attribute("style")
-        assert "orange" in style_attribute
+        email_input_element.send_keys("hagai.tregerman@gmail.com")
+
+        password_input_element = WebDriverWait(driver, 10).until(
+            EC.visibility_of_element_located((By.NAME, "password"))
+        )
+        password_input_element.send_keys("KMsuTYNyY@Q5y")
+
+        login_button_element = WebDriverWait(driver, 10).until(
+            EC.element_to_be_clickable((By.XPATH , "//button[text()='Login']"))
+        )
+
+        login_button_element.click()
+
+        logged_in_element = WebDriverWait(driver, 10).until(
+            EC.visibility_of_element_located((By.XPATH, "//a [contains(text(), 'Logged in as')]"))
+        )
+
+        assert logged_in_element.is_displayed()
+        assert "hagai.tregerman" in logged_in_element.text.lower()
 
